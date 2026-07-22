@@ -2,9 +2,9 @@ import { GraphQLClient, gql } from 'graphql-request';
 
 const endpoint = process.env.WP_API_URL;
 
-export const client = new GraphQLClient(endpoint);
+const client = new GraphQLClient(endpoint);
 
-export async function getAllPosts() {
+export  async function getAllPosts() {
   const query = gql`
     query GetAllPosts {
       posts {
@@ -26,3 +26,9 @@ export async function getAllPosts() {
   const data = await client.request(query);
   return data.posts.nodes;
 }
+
+ 
+
+
+
+
